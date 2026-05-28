@@ -1,0 +1,255 @@
+{
+	"info": {
+		"_postman_id": "8bbca61b-9fca-4d6d-88b1-36fd11b81609",
+		"name": "SS12 Exercise 1 - Book Management AOP Logging",
+		"description": "Postman collection for testing RESTful API for Book management with automated AOP logging",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "GET all books",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/api/books",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"books"
+					]
+				},
+				"description": "Lấy danh sách tất cả các sách"
+			},
+			"response": []
+		},
+		{
+			"name": "GET book by ID (Success)",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/api/books/1",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"books",
+						"1"
+					]
+				},
+				"description": "Lấy thông tin sách thành công theo ID"
+			},
+			"response": []
+		},
+		{
+			"name": "GET book by ID (404)",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/api/books/999",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"books",
+						"999"
+					]
+				},
+				"description": "Lấy thông tin sách thất bại (404 Not Found)"
+			},
+			"response": []
+		},
+		{
+			"name": "POST add new book (Success)",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"title\": \"The Pragmatic Programmer\",\n    \"author\": \"Andy Hunt\",\n    \"price\": 40.0\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/api/books",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"books"
+					]
+				},
+				"description": "Thêm một cuốn sách mới thành công (201 Created)"
+			},
+			"response": []
+		},
+		{
+			"name": "POST add new book (400 Bad Request)",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"title\": \"\",\n    \"author\": \"Andy Hunt\",\n    \"price\": -5.0\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/api/books",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"books"
+					]
+				},
+				"description": "Thêm sách mới thất bại do dữ liệu không hợp lệ (400 Bad Request)"
+			},
+			"response": []
+		},
+		{
+			"name": "PUT update book (Success)",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"title\": \"Clean Code (Second Edition)\",\n    \"author\": \"Robert C. Martin\",\n    \"price\": 48.0\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/api/books/1",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"books",
+						"1"
+					]
+				},
+				"description": "Cập nhật toàn bộ thông tin sách thành công (200 OK)"
+			},
+			"response": []
+		},
+		{
+			"name": "PUT update book (404)",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"title\": \"Random Book\",\n    \"author\": \"Unknown\",\n    \"price\": 10.0\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseUrl}}/api/books/999",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"books",
+						"999"
+					]
+				},
+				"description": "Cập nhật sách thất bại do ID không tồn tại (404 Not Found)"
+			},
+			"response": []
+		},
+		{
+			"name": "DELETE book (Success)",
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/api/books/3",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"books",
+						"3"
+					]
+				},
+				"description": "Xóa sách thành công (204 No Content)"
+			},
+			"response": []
+		},
+		{
+			"name": "DELETE book (404)",
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "{{baseUrl}}/api/books/999",
+					"host": [
+						"{{baseUrl}}"
+					],
+					"path": [
+						"api",
+						"books",
+						"999"
+					]
+				},
+				"description": "Xóa sách thất bại do ID không tồn tại (404 Not Found)"
+			},
+			"response": []
+		}
+	],
+	"event": [],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:8081",
+			"type": "string"
+		}
+	]
+}
